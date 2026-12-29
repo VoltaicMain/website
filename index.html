@@ -1,19 +1,192 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Neon Rush</title>
+    <title>Presentation</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<h1>NEON RUSHHHHHHXXXXXXHHHH</h1>
-<p id="score">Score: 0</p>
-<p id="time">Time: 15</p>
 
-<button id="target">CLICK ME</button>
-<button id="start">Start / Restart</button>
+<div class="slide">
+    <h2>Slide 1</h2>
+    <button>Change color</button>
+    <script>
+        function colorSlide(script) {
+            const slide = script.parentElement;
+            slide.querySelector("button").onclick = () => {
+                slide.style.backgroundColor =
+                    `hsl(${Math.random() * 360}, 65%, 80%)`;
+            };
+        }
 
-<script src="script.js"></script>
+        colorSlide(document.currentScript);
+    </script>
+</div>
+
+
+
+
+
+<div class="slide">
+    <h2>Slide 2</h2>
+    <button>Change color</button>
+    <script>
+        colorSlide(document.currentScript);
+    </script>
+</div>
+
+
+
+
+
+<div class="slide">
+    <h2>Slide 3</h2>
+    <button>Change color</button>
+    <script>
+        colorSlide(document.currentScript);
+    </script>
+</div>
+
+
+
+
+
+<div class="slide">
+    <h2>Slide 4</h2>
+    <button>Change color</button>
+    <script>
+        colorSlide(document.currentScript);
+    </script>
+</div>
+
+
+
+
+
+<div class="slide">
+    <h2>Slide 5</h2>
+    <button>Change color</button>
+    <script>
+        colorSlide(document.currentScript);
+    </script>
+</div>
+
+
+
+
+
+<div class="slide">
+    <h2>Slide 6</h2>
+    <button>Change color</button>
+    <script>
+        colorSlide(document.currentScript);
+    </script>
+</div>
+
+
+
+
+
+<div class="slide">
+    <h2>Slide 7</h2>
+    <button>Change color</button>
+    <script>
+        colorSlide(document.currentScript);
+    </script>
+</div>
+
+
+
+
+
+<div class="slide">
+    <h2>Slide 8</h2>
+    <button>Change color</button>
+    <script>
+        colorSlide(document.currentScript);
+    </script>
+</div>
+
+
+
+
+
+<div class="slide">
+    <h2>Slide 9</h2>
+    <button>Change color</button>
+    <script>
+        colorSlide(document.currentScript);
+    </script>
+</div>
+
+
+
+
+
+<div class="slide">
+    <h2>Slide 10</h2>
+    <button>Change color</button>
+    <script>
+        colorSlide(document.currentScript);
+
+        const slides = document.querySelectorAll(".slide");
+
+        let start = 0;
+        let last = 0;
+        let direction = 0;
+        let burst = [];
+
+        window.addEventListener("wheel", e => {
+            if (e.ctrlKey || !e.deltaY) return;
+
+            e.preventDefault();
+
+            const now = performance.now();
+            const dir = Math.sign(e.deltaY);
+
+            if (dir !== direction || now - last > 220) {
+                start = now;
+                burst = [];
+            }
+
+            direction = dir;
+            last = now;
+
+            const delta = Math.abs(e.deltaY) *
+                (e.deltaMode === 1 ? 16 :
+                    e.deltaMode === 2 ? innerHeight : 1);
+
+            burst.push([now, delta]);
+            burst = burst.filter(([t]) => now - t <= 120);
+
+            const speed = burst.reduce((sum, item) => sum + item[1], 0);
+
+            if (speed >= 700) {
+                window.scrollTo({
+                    top: dir > 0 ? document.body.scrollHeight : 0,
+                    behavior: "auto"
+                });
+
+                start = now;
+                return;
+            }
+
+            if (now - start >= 500) {
+                const current = Math.round(scrollY / innerHeight);
+                const next = Math.max(0, Math.min(9, current + dir));
+
+                slides[next].scrollIntoView({
+                    behavior: "smooth",
+                    block: "center"
+                });
+
+                start = now;
+            }
+        }, { passive: false });
+    </script>
+</div>
+
 </body>
 </html>
