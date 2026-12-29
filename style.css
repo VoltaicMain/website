@@ -1,0 +1,31 @@
+body {
+    background: #0f172a;
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+
+h1 {
+    color: cyan;
+    text-shadow: 0 0 20px cyan;
+}
+
+button {
+    border: none;
+    border-radius: 12px;
+    padding: 15px 25px;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+#target {
+    position: fixed;
+    background: cyan;
+    box-shadow: 0 0 25px cyan;
+    display: none;
+}
+
+#start {
+    background: #334155;
+    color: white;
+}
